@@ -44,7 +44,7 @@ TILT_MIN = -90
 TILT_MAX = 90
 
 SHOW_FEED = False
-
+# Add other servo config
 servo = AngularServo(17, min_angle=PAN_MIN, max_angle=PAN_MAX)
 
 try:
@@ -60,8 +60,6 @@ try:
         elapsed_time = time.time() - start_time
         im = picam2.capture_array()
         markers = detect_markers(im, aruco_dict, parameters)
-        
-        
             
         if markers:
             for m in markers:
@@ -114,7 +112,6 @@ try:
 
         # Display the resulting frame
         if SHOW_FEED:
-            
             cv2.imshow("Camera", im)
     
         # Break the loop if 'q' is pressed
