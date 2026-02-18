@@ -45,15 +45,16 @@ TILT_MAX = 90
 
 SHOW_FEED = False
 # Add other servo config
-servo = AngularServo(17, min_angle=PAN_MIN, max_angle=PAN_MAX)
+pan_servo = AngularServo(17, min_angle=PAN_MIN, max_angle=PAN_MAX)
+tilt_servo = AngularServo(18, min_angle=TILT_MIN, max_angle=TILT_MAX)
 
 try:
     start_time = time.time()
     # Data columns: Time, Pan_Error (deg), Pan_Angle, Tilt_Error (deg), Tilt_Angle
     data_array = np.empty((0, 5))
     
-    current_pan = servo.angle
-    current_tilt = servo.angle
+    current_pan = pan_servo.angle
+    current_tilt = tilt_servo.angle
     while True:
         # Capture frame-by-frame
         
@@ -94,7 +95,8 @@ try:
                 current_tilt = np.clip(new_tilt, TILT_MIN, TILT_MAX)
                 
                 # Update the servoes
-                servo.angle = current_tilt
+                pan_servo.angle = current_pan
+                tilt_servo.angle = current_tilt
                 
                 data_entry = np.array(
                                 [
